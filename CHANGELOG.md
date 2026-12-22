@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-23
+
 ### Changed
 
 - **Contracts 1.5.0: `ACCEPT_LOGIN_<NAME>` for a UI test that signs in through a form.** C4 gave an account one
