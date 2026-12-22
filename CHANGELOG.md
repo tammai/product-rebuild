@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Contracts 1.4.0: an acceptance bundle may hold example addresses.** `bundle` refused every `scheme://`, so a
+  product whose records are addresses (a bookmark manager's `https://example.com/soup`) could not have a valid
+  bundle: rspec's verify on Linkding failed the check for every seed and test. A URL is now allowed when its host
+  is exactly `example.com`, `example.org` or `example.net` (RFC 2606), over http or https, with no subdomain, port
+  or user part. Every other URL is still an error. Every header at 1.4.0, MANIFEST resealed. rspec, sdlc and
+  bug-hunter re-vendor 1.4.0 in their own changes.
+
 ## [3.3.1] - 2026-11-17
 
 Fixes from the Kanso CRM rebuild's slices S1–S4, each worked around by hand on every slice. Not fixed yet: the Bash
