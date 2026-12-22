@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Contracts 1.5.0: `ACCEPT_LOGIN_<NAME>` for a UI test that signs in through a form.** C4 gave an account one
+  header line, which cannot sign a browser in on a product with a sign-in form, so a recorder had to invent a
+  variable for the password. `ACCEPT_LOGIN_<NAME>` holds `username:password` for the account, split at the
+  first colon; HTTP replay never reads it. The bundle's secret scan no longer flags a key whose value is read
+  from an `ACCEPT_` variable (`password: process.env.ACCEPT_LOGIN_MEMBER`); a literal value, another variable
+  or a bearer token is still an error. Every header at 1.5.0, MANIFEST resealed.
+
 ## [3.4.0] - 2026-12-22
 
 ### Changed
