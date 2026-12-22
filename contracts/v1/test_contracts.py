@@ -1,4 +1,4 @@
-# contracts-version: 1.3.1
+# contracts-version: 1.4.0
 """test_contracts.py — unit tests for contracts.py, one class per contract (C1–C7) plus the YAML subset.
 
   python3 contracts/v1/test_contracts.py                 # all
@@ -303,6 +303,14 @@ class TestC4Bundle(unittest.TestCase):
     def test_no_url_or_secret(self):
         url = HTTP_EXAMPLE.replace("path: /api/teams/ENG/issues", "path: /api/x?next=https://ref.example/a")
         self.assertTrue(has(errors(self.check(url)), "URL"))
+        for data in ("https://example.com/soup", "http://example.org", "https://EXAMPLE.net/a?b=1", "see https://example.com."):
+            ok = HTTP_EXAMPLE.replace('json: {title: "Fix login"}', 'json: {title: "%s"}' % data)
+            self.assertFalse(has(errors(self.check(ok)), "URL"), data)
+        for target in ("https://www.example.com/a", "https://example.com.evil.io/a", "https://example.com:8443/a",
+                       "https://example.com@evil.io/a", "https://user@example.com/a", "ftp://example.com/a",
+                       "https://example.io/a", "https://example.com/a and https://ref.example/b"):
+            bad = HTTP_EXAMPLE.replace('json: {title: "Fix login"}', 'json: {title: "%s"}' % target)
+            self.assertTrue(has(errors(self.check(bad)), "URL"), target)
         secret = HTTP_EXAMPLE.replace('json: {title: "Fix login"}',
                                       'json: {title: "Fix login"}, headers: {Authorization: "Bearer abcdef123456"}')
         self.assertTrue(has(errors(self.check(secret)), "secret"))
@@ -568,12 +576,12 @@ class TestC6Finding(unittest.TestCase):
         self.assertTrue(has(errors(C.check_finding(make_finding(source="Bug Hunter"))), "source"))
 
     def test_version_is_1_3_1(self):
-        self.assertEqual(C.VERSION, "1.3.1")
+        self.assertEqual(C.VERSION, "1.4.0")
         for name in sorted(os.listdir(HERE)):
             path = os.path.join(HERE, name)
             if os.path.isfile(path) and name != "MANIFEST" and C.header_for(name):
                 with open(path, encoding="utf-8") as f:
-                    self.assertIn("contracts-version: 1.3.1", f.read(300), name)
+                    self.assertIn("contracts-version: 1.4.0", f.read(300), name)
 
 
 COST = "\n".join([
